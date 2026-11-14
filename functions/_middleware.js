@@ -94,12 +94,12 @@ function gatePage(opts) {
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
 *{box-sizing:border-box;}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+html,body{height:100%;}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  background:#0f2b24;color:#1e4032;overflow:hidden;}
-.bg{position:fixed;inset:0;background:url(/assets/img/hero-1.jpg) center/cover no-repeat;
-  transform:scale(1.06);animation:zoom 22s ease-out forwards;}
-@keyframes zoom{from{transform:scale(1.12);}to{transform:scale(1.0);}}
+  color:#1e4032;overflow:hidden;background-color:#0f2b24;
+  background-image:url(/assets/img/hero-1.jpg);background-position:center center;
+  background-size:cover;background-repeat:no-repeat;background-attachment:fixed;}
 .veil{position:fixed;inset:0;background:
   radial-gradient(120% 90% at 22% 18%,rgba(255,214,150,.20),transparent 60%),
   linear-gradient(180deg,rgba(12,38,30,.55),rgba(12,38,30,.72));}
@@ -132,11 +132,11 @@ button:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(198,107,61,.
 button:active{transform:translateY(0);}
 .foot{margin:22px 0 0;font-size:11.5px;color:#8a9a86;letter-spacing:.08em;line-height:1.8;}
 @media (max-width:520px){.card{padding:34px 24px 28px;border-radius:18px;}h1{font-size:20px;}}
-@media (prefers-reduced-motion:reduce){.bg{animation:none;}.card{animation:none;}}
+@media (prefers-reduced-motion:reduce){.card{animation:none;}}
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="veil"></div>
+<div class="veil"></div>
 <div class="card">
   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
     <rect width="48" height="48" rx="14" fill="#c66b3d"/>
