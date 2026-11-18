@@ -231,10 +231,11 @@
             '<li>每日行程为节奏示意，管家按季节、天气与体力调整；</li>' +
             '<li>服务频率与交付标准以合同逐项约定、可勾选可验收。</li>' +
           '</ul></div>' +
-          '<div class="plan-cta"><a class="btn btn--earthen" id="plan-send" href="./contact.html" data-nav>把这份方案发给管家</a>' +
+          '<div class="plan-cta"><button type="button" class="btn btn--earthen" id="plan-send">一键推给云暖总管</button>' +
           '<a class="btn btn--ink" href="tel:13208888618">直接拨打电话</a></div>' +
+          '<p class="plan-send-hint" id="plan-send-hint">点一下即可把方案连同称呼、联系方式直接推给云暖总管，无需再到联系页重复填写。</p>' +
         '</div>';
-      // 把方案摘要塞到发给管家按钮的URL里（含区县）
+      // 一键推给云暖总管：带上方案摘要 + 清单里已填好的称呼/联系方式，直推飞书
       var planBtn = document.getElementById("plan-send");
       if(planBtn){
         var placeNames = ids.map(function(id){
@@ -242,11 +243,32 @@
           var xs = xianPicks[id] ? Object.keys(xianPicks[id]) : [];
           return xs.length ? sname + "（" + xs.join("、") + "）" : sname;
         });
-        var summary = ids.length + " 个地方（" + placeNames.join("、") + "）· 每地 " + per + " 天 · 共 " + total + " 天 · " + pax;
+        var summary = ids.length + " 个地方（" + placeNames.join("、") + "）· 每地 " + per + " 天 · 共 " + total + " 天 · " + pax + " · 住宿：" + stay;
         if(expList.length) summary += " · 体验：" + expList.join("、");
         if(svcList.length) summary += " · 服务：" + svcList.join("、");
         if(start) summary += " · 出发：" + start;
-        planBtn.href = "./contact.html?plan=" + encodeURIComponent(summary);
+        planBtn.addEventListener("click", function(){
+          var name = ($("#il-name") || {}).value || "";
+          var contact = ($("#il-contact") || {}).value || "";
+          var kind = ($("#il-kind") || {}).value || "";
+          var need = ($("#il-need") || {}).value || "";
+          var hint = $("#plan-send-hint");
+          if(!name.trim() || !contact.trim()){
+            if(hint){ hint.textContent = "请先填好上面的「称呼」和「联系方式」，再一键推给云暖总管。"; hint.classList.add("is-warn"); }
+            (name.trim() ? $("#il-contact") : $("#il-name"))?.focus();
+            return;
+          }
+          var btn = planBtn;
+          btn.disabled = true; btn.textContent = "发送中…";
+          var lines = ["称呼：" + name.trim(), "联系方式：" + contact.trim(), "定制方案：" + summary];
+          if(kind) lines.push("意向住法：" + kind);
+          if(need.trim()) lines.push("特殊需求：" + need.trim());
+          lines.push("来源页面：" + location.href);
+          sendFeishu("新留言（清单一键直推云暖总管）", lines).then(function(){
+            btn.textContent = "✓ 已推给云暖总管";
+            if(hint){ hint.textContent = "已送达，云暖总管会在 10 分钟内联系您。也可直接拨打：王先生 132 0888 8618。"; hint.classList.remove("is-warn"); hint.classList.add("is-ok"); }
+          });
+        });
       }
     }
     pickTags.addEventListener("click", function(e){

@@ -616,6 +616,10 @@ button{font-family:inherit;cursor:pointer;}
 .plan-fees{margin:0;padding-left:1.2rem;}
 .plan-fees li{font-size:.88rem;line-height:1.65;color:var(--text-soft);margin-bottom:.3rem;}
 .plan-cta{display:flex;flex-wrap:wrap;gap:.7rem;padding:1.3rem 1.6rem;background:var(--mist);}
+.plan-send-hint{margin:0;padding:.85rem 1.6rem 1.2rem;background:var(--mist);font-size:var(--fs-xs);color:var(--text-soft);line-height:1.7;}
+.plan-send-hint.is-warn{color:#b5462f;font-weight:600;}
+.plan-send-hint.is-ok{color:var(--moss-deep);font-weight:600;}
+.composer-inputs .ci .req{color:var(--earthen-deep);}
 .composer-q{font-size:var(--fs-xs);letter-spacing:.12em;color:var(--text-soft);margin:1.1rem 0 .4rem;font-weight:600;}
 
 @media (max-width:640px){
