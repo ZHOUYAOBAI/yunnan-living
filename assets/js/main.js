@@ -152,7 +152,27 @@
       xishuangbanna:"xishuangbanna-hero.jpg", chuxiong:"chuxiong-hero.jpg", kunming:"kunming-hero.jpg", yuxi:"yuxi-hero.jpg",
       qujing:"qujing-hero.jpg", zhaotong:"zhaotong-hero.jpg", honghe:"honghe-hero.jpg", wenshan:"wenshan-hero.jpg"};
     var POOL = ["yuanyang-terraces.jpg","erhai-cormorants.jpg","lijiang-pagoda-snow.jpg","settle-life.jpg","hero-1.jpg","hero-3.jpg","hero-4.jpg","hero-6.jpg","hero-8.jpg","destination-hero.jpg"];
+    function markErr(el, msg){
+      if(!el) return;
+      el.classList.add("is-error");
+      var err = el.parentNode.querySelector(".ci-err");
+      if(!err){ err = document.createElement("em"); err.className = "ci-err"; el.parentNode.appendChild(err); }
+      err.textContent = msg;
+      if(el.focus) el.focus();
+    }
+    function clearErr(){
+      Array.prototype.forEach.call(arguments, function(el){
+        if(!el) return;
+        el.classList.remove("is-error");
+        var err = el.parentNode.querySelector(".ci-err");
+        if(err) err.parentNode.removeChild(err);
+      });
+    }
     var nameIl = $("#il-name");
+    var contactIl = $("#il-contact");
+    [nameIl, contactIl].forEach(function(el){
+      if(el) el.addEventListener("input", function(){ clearErr(el); });
+    });
     if(nameIl){
       nameIl.addEventListener("input", function(){
         var b = document.querySelector(".pd2-for b");
@@ -237,6 +257,7 @@
 
       resultBox.classList.add("is-show");
       resultBox.innerHTML =
+        '<p class="pd2-note">已按你的勾选生成 · 下面就是完整方案</p>' +
         '<div class="plan-doc pd2">' +
           '<div class="pd2-cover" style="background-image:url('+cover+')">' +
             '<div class="pd2-veil"></div>' +
@@ -311,7 +332,7 @@
               '<a class="btn btn--ink" href="tel:13208888618">直接拨打电话</a>' +
             '</div>' +
           '</div>' +
-          '<p class="plan-send-hint" id="plan-send-hint">点一下即可把方案连同称呼、联系方式直接推给云暖总管，无需再到联系页重复填写。</p>' +
+          '<p class="plan-send-hint" id="plan-send-hint" hidden></p>' +
         '</div>';
 
       // 一键推给云暖总管：带上方案摘要 + 清单里已填好的称呼/联系方式，直推飞书
@@ -332,10 +353,10 @@
           var kind = ($("#il-kind") || {}).value || "";
           var need = ($("#il-need") || {}).value || "";
           var hint = $("#plan-send-hint");
+          clearErr($("#il-name"), $("#il-contact"));
           if(!name.trim() || !contact.trim()){
-            if(hint){ hint.textContent = "请先填好组合清单里的「称呼」和「联系方式」，再一键推给云暖总管。"; hint.classList.add("is-warn"); hint.classList.remove("is-ok"); }
-            var focusEl = name.trim() ? $("#il-contact") : $("#il-name");
-            if(focusEl && focusEl.focus) focusEl.focus();
+            if(!name.trim()) markErr($("#il-name"), "请填写称呼，管家好知道你该怎么被称呼");
+            if(!contact.trim()) markErr($("#il-contact"), "请填写电话或微信号，否则方案推不出去");
             return;
           }
           planBtn.disabled = true; planBtn.textContent = "发送中…";
@@ -345,7 +366,7 @@
           lines.push("来源页面：" + location.href);
           sendFeishu("新留言（清单一键直推云暖总管）", lines).then(function(){
             planBtn.textContent = "✓ 已推给云暖总管";
-            if(hint){ hint.textContent = "已送达，云暖总管会在 10 分钟内联系您。也可直接拨打：王先生 132 0888 8618。"; hint.classList.remove("is-warn"); hint.classList.add("is-ok"); }
+            if(hint){ hint.hidden = false; hint.textContent = "已送达，云暖总管会在 10 分钟内联系您。也可直接拨打：王先生 132 0888 8618。"; hint.classList.remove("is-warn"); hint.classList.add("is-ok"); }
           });
         });
       }
@@ -435,7 +456,20 @@
       });
     }
     bindMulti(expTags, exps); bindMulti(svcTags, svcs);
-    if(generateBtn){ generateBtn.addEventListener("click", renderPlan); }
+    if(generateBtn){
+      generateBtn.addEventListener("click", function(){
+        var label = generateBtn.textContent;
+        generateBtn.disabled = true;
+        generateBtn.textContent = "正在生成方案…";
+        renderPlan();
+        setTimeout(function(){
+          generateBtn.disabled = false;
+          generateBtn.textContent = label;
+          var anchor = resultBox ? resultBox.querySelector(".pd2-note") : null;
+          if(anchor && anchor.scrollIntoView) anchor.scrollIntoView({behavior:"smooth", block:"start"});
+        }, 280);
+      });
+    }
     if(startInp){ startInp.addEventListener("change", function(){ if(resultBox.classList.contains("is-show")) renderPlan(); }); }
     var clearBtn = $("#composer-clear");
     if(clearBtn){
