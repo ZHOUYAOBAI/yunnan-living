@@ -972,3 +972,126 @@ body { background: #E8F0E0; }
     rgba(20,40,30,.10) 80%,
     rgba(20,40,30,.35) 100%) !important;
 }
+/* ============================================================
+   旅居方案 v2 —— 图文版（封面署名 / 州卡片 / 日行程配图）
+   ============================================================ */
+.plan-doc.pd2{border-radius:14px;border:1px solid rgba(45,74,53,.14);
+  box-shadow:0 22px 60px rgba(45,74,53,.14),0 1px 0 rgba(255,255,255,.7) inset;overflow:hidden;}
+
+/* --- 封面 --- */
+.pd2-cover{position:relative;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.6rem 2rem 0;background-size:cover;background-position:center;overflow:hidden;}
+.pd2-veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(18,38,28,.10) 0%,rgba(18,38,28,.28) 38%,rgba(18,38,28,.62) 68%,rgba(18,38,28,.90) 100%);}
+.pd2-badge{position:absolute;top:1.6rem;left:2rem;z-index:2;display:inline-block;font-size:.74rem;letter-spacing:.16em;
+  color:#F5FAF2;background:rgba(245,250,242,.16);border:1px solid rgba(245,250,242,.28);
+  padding:.34rem .8rem;border-radius:3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.pd2-cover-main{position:relative;z-index:2;padding-bottom:1.6rem;}
+.pd2-for{font-size:.86rem;letter-spacing:.2em;color:rgba(245,250,242,.9);margin:0 0 .7rem;
+  display:flex;align-items:center;gap:.5rem;}
+.pd2-for b{font-family:var(--serif);font-size:1.14rem;letter-spacing:.1em;font-weight:700;color:#FFC894;}
+.pd2-for::before{content:"";width:26px;height:1px;background:rgba(246,176,115,.75);}
+.pd2-cover h3{font-family:var(--serif);font-size:2.15rem;font-weight:900;line-height:1.22;color:#F8FBF6;
+  margin:0 0 .5rem;letter-spacing:.02em;text-shadow:0 2px 20px rgba(0,0,0,.28);}
+.pd2-sub{font-size:.82rem;color:rgba(245,250,242,.72);letter-spacing:.06em;margin:0;}
+.pd2-meta{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:rgba(245,250,242,.94);border-radius:10px 10px 0 0;overflow:hidden;margin:0 -2rem;
+  border-top:1px solid rgba(255,255,255,.5);}
+.pd2-meta .pm{background:rgba(245,250,242,.94);padding:.95rem 1.1rem;display:flex;flex-direction:column;gap:.18rem;}
+.pd2-meta .pm span{font-size:.7rem;letter-spacing:.14em;color:var(--text-soft);}
+.pd2-meta .pm b{font-family:var(--serif);font-size:1.02rem;color:var(--text);font-weight:700;}
+
+/* --- 区块通用 --- */
+.pd2-sec{padding:2rem;border-bottom:1px solid rgba(45,74,53,.09);}
+.pd2-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;}
+.pd2-sec-head h4{font-family:var(--serif);font-size:1.2rem;color:var(--text);margin:0;position:relative;padding-left:.85rem;}
+.pd2-sec-head h4::before{content:"";position:absolute;left:0;top:.28em;width:3px;height:.85em;
+  background:var(--earthen);border-radius:2px;}
+.pd2-sec-sub{font-size:.74rem;letter-spacing:.08em;color:var(--text-soft);}
+
+/* --- 线路特色：州卡片 --- */
+.pd2-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.pd2-place{background:var(--paper-light);border:1px solid rgba(45,74,53,.10);border-radius:10px;overflow:hidden;}
+.pd2-place-img{height:210px;overflow:hidden;}
+.pd2-place-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.25,1);}
+.pd2-place:hover .pd2-place-img img{transform:scale(1.05);}
+.pd2-place-body{padding:.8rem 1rem .95rem;}
+.pd2-place-body b{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--text);letter-spacing:.04em;}
+.pd2-place-body span{display:block;font-size:.8rem;color:var(--text-soft);margin-top:.15rem;}
+.pd2-place-body em{display:block;font-style:normal;font-size:.72rem;color:var(--earthen-deep);letter-spacing:.05em;margin-top:.4rem;}
+
+/* --- 每日行程 --- */
+.pd2-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;}
+.pd2-day{display:grid;grid-template-columns:150px 1fr;gap:1.1rem;align-items:stretch;
+  background:var(--paper-light);border:1px solid rgba(45,74,53,.09);border-radius:10px;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease;}
+.pd2-day:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(45,74,53,.10);}
+.pd2-day-img{overflow:hidden;min-height:110px;}
+.pd2-day-img img{width:100%;height:100%;object-fit:cover;}
+.pd2-day-body{padding:.85rem 1.1rem .95rem .2rem;}
+.pd2-day-head{display:flex;align-items:center;gap:.55rem;margin-bottom:.3rem;}
+.pd2-day-no{font-family:var(--serif);font-weight:700;font-size:.74rem;letter-spacing:.14em;color:var(--earthen-deep);}
+.pd2-day-kind{font-size:.68rem;letter-spacing:.1em;color:var(--moss-deep);background:var(--mist);
+  padding:.1rem .45rem;border-radius:2px;}
+.pd2-day-body h5{font-family:var(--serif);font-size:1rem;font-weight:700;margin:.1rem 0 .2rem;color:var(--text);}
+.pd2-day-body p{margin:0;font-size:.85rem;line-height:1.62;color:var(--text-soft);}
+
+/* --- 住宿：图文对分 --- */
+.pd2-split{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;align-items:center;}
+.pd2-half h4{font-family:var(--serif);font-size:1.1rem;margin:0 0 .7rem;color:var(--text);}
+.pd2-half-img{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/11;max-height:300px;}
+.pd2-half-img img{width:100%;height:100%;object-fit:cover;}
+.pd2-half-img span{position:absolute;left:0;right:0;bottom:0;padding:.7rem .9rem;font-size:.76rem;
+  letter-spacing:.1em;color:#F5FAF2;background:linear-gradient(180deg,transparent,rgba(18,38,28,.75));}
+
+/* --- 体验 --- */
+.pd2-exps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.pd2-exp{background:var(--paper-light);border-left:3px solid var(--earthen);border-radius:0 8px 8px 0;padding:.7rem .9rem;}
+.pd2-exp b{display:block;font-family:var(--serif);font-size:.95rem;color:var(--text);}
+.pd2-exp span{display:block;font-size:.81rem;color:var(--text-soft);margin-top:.15rem;line-height:1.55;}
+
+/* --- 服务 --- */
+.pd2-svcs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem;}
+.pd2-svcs li{display:flex;gap:.7rem;align-items:flex-start;}
+.pd2-tick{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--moss-deep);color:#F5FAF2;
+  font-size:.72rem;display:flex;align-items:center;justify-content:center;margin-top:.15rem;}
+.pd2-svcs b{display:block;font-size:.9rem;color:var(--text);font-weight:700;}
+.pd2-svcs span{display:block;font-size:.81rem;color:var(--text-soft);line-height:1.55;}
+
+/* --- 费用两栏 --- */
+.pd2-fees2{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;}
+.pd2-fee-col h5{font-family:var(--serif);font-size:1rem;margin:0 0 .55rem;color:var(--text);
+  display:flex;align-items:center;gap:.45rem;}
+.pd2-fee-col h5::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--moss);}
+.pd2-fee-excl h5::before{background:rgba(74,106,82,.45);}
+
+/* --- 免责 --- */
+.pd2-disclaim{background:var(--mist);}
+.pd2-disclaim h5{font-family:var(--serif);font-size:.98rem;color:var(--text);margin:0 0 .5rem;}
+
+/* --- 签署 + CTA --- */
+.pd2-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;
+  padding:1.5rem 2rem;background:linear-gradient(180deg,var(--paper-light),var(--mist));}
+.pd2-sign-main{font-size:.84rem;color:var(--text-soft);margin:0;}
+.pd2-sign-main b{font-family:var(--serif);font-size:1rem;color:var(--text);letter-spacing:.08em;}
+.pd2-sign-sub{font-size:.74rem;color:var(--text-soft);margin:.25rem 0 0;letter-spacing:.04em;}
+.pd2-actions{display:flex;gap:.6rem;flex-wrap:wrap;}
+
+@media (max-width:760px){
+  .pd2-cover{min-height:360px;padding:1.2rem 1.2rem 0;}
+  .pd2-badge{top:1.2rem;left:1.2rem;font-size:.68rem;}
+  .pd2-cover h3{font-size:1.62rem;}
+  .pd2-for b{font-size:1rem;}
+  .pd2-meta{grid-template-columns:1fr 1fr;margin:0 -1.2rem;}
+  .pd2-sec{padding:1.4rem 1.2rem;}
+  .pd2-day{grid-template-columns:110px 1fr;gap:.8rem;}
+  .pd2-place-img{height:168px;}
+  .pd2-day-body{padding:.7rem .9rem .8rem .05rem;}
+  .pd2-split,.pd2-fees2{grid-template-columns:1fr;gap:1rem;}
+  .pd2-exps{grid-template-columns:1fr;}
+  .pd2-cta{padding:1.2rem;flex-direction:column;align-items:flex-start;}
+}
+
+/* 方案 v2 内的推送提示条（覆盖旧 padding） */
+.pd2-cta + .plan-send-hint{padding:.9rem 2rem 1.4rem;background:linear-gradient(180deg,var(--mist),var(--paper-light));}
+@media (max-width:760px){ .pd2-cta + .plan-send-hint{padding:.8rem 1.2rem 1.1rem;} }

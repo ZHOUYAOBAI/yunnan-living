@@ -147,6 +147,24 @@
     var xianPanel = $("#xian-panel");
     function chosen(obj){ return Object.keys(obj).filter(function(k){return obj[k];}); }
     function addDays(s, n){ if(!s) return "待定"; var d=new Date(s+"T00:00:00"); d.setDate(d.getDate()+n); var y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),dd=String(d.getDate()).padStart(2,"0"); return y+"-"+m+"-"+dd; }
+    var HERO_OF = {diqing:"diqing-hero.jpg", nujiang:"nujiang-hero.jpg", lijiang:"lijiang-hero.jpg", dali:"dali-hero.jpg",
+      baoshan:"baoshan-hero.jpg", dehong:"dehong-hero.jpg", lincang:"lincang-hero.jpg", puer:"puer-hero.jpg",
+      xishuangbanna:"xishuangbanna-hero.jpg", chuxiong:"chuxiong-hero.jpg", kunming:"kunming-hero.jpg", yuxi:"yuxi-hero.jpg",
+      qujing:"qujing-hero.jpg", zhaotong:"zhaotong-hero.jpg", honghe:"honghe-hero.jpg", wenshan:"wenshan-hero.jpg"};
+    var POOL = ["yuanyang-terraces.jpg","erhai-cormorants.jpg","lijiang-pagoda-snow.jpg","settle-life.jpg","hero-1.jpg","hero-3.jpg","hero-4.jpg","hero-6.jpg","hero-8.jpg","destination-hero.jpg"];
+    var nameIl = $("#il-name");
+    if(nameIl){
+      nameIl.addEventListener("input", function(){
+        var b = document.querySelector(".pd2-for b");
+        if(b) b.textContent = nameIl.value.trim() || "您";
+      });
+    }
+
+    function imgFor(id, i){
+      if(i === 0) return "./assets/img/" + (HERO_OF[id] || "destination-hero.jpg");
+      return "./assets/img/" + POOL[(i * 3 + Object.keys(HERO_OF).indexOf(id)) % POOL.length];
+    }
+
     function renderPlan(){
       var ids = Object.keys(picks);
       if(!resultBox) return;
@@ -156,7 +174,12 @@
       var start = startInp ? startInp.value : "";
       var rhythm = per===7?"一周节奏":per===15?"半月节奏":"深度节奏";
       var expList = chosen(exps), svcList = chosen(svcs);
-      var dayNo=1, ti=0, daysHtml=[];
+      var owner = (nameIl && nameIl.value.trim()) ? nameIl.value.trim() : "";
+      var now = new Date();
+      var tStr = now.getFullYear()+"."+String(now.getMonth()+1).padStart(2,"0")+"."+String(now.getDate()).padStart(2,"0");
+      var cover = "./assets/img/" + (HERO_OF[ids[0]] || "destination-hero.jpg");
+
+      var dayNo = 1, ti = 0, daysHtml = [];
       ids.forEach(function(id, si){
         var m = STATE_META[id]||[id,""];
         for(var k=0;k<per;k++){
@@ -164,30 +187,43 @@
           if(si===0&&k===0){ kind="安顿日"; title="抵达"+m[0]+" · 生活接入"; desc="管家完成「生活接入」：接站入住、家电讲解、认菜市/医院/药店的路，见管家与邻居——当天不安排任何景点。"; }
           else if(k===0){ kind="转场日"; title="转场至"+m[0]; desc="上午动车，下午安顿；下一站管家已备好入住与生活地图，行李与就医档案随行交接。转场本身是景观路。"; }
           else { var t=LIFE_THEMES[ti%LIFE_THEMES.length]; ti++; kind=t[0]; title=m[0]+" · "+t[0]; desc=t[1]; }
-          daysHtml.push('<li class="pd-day"><span class="pd-no">Day'+dayNo+'</span><div class="pd-body"><span class="pd-kind">'+kind+'</span><h5>'+title+'</h5><p>'+desc+'</p></div></li>');
+          daysHtml.push('<li class="pd2-day">' +
+            '<div class="pd2-day-img"><img src="'+imgFor(id,k)+'" alt="'+m[0]+'" loading="lazy"></div>' +
+            '<div class="pd2-day-body">' +
+              '<div class="pd2-day-head"><span class="pd2-day-no">DAY '+dayNo+'</span><span class="pd2-day-kind">'+kind+'</span></div>' +
+              '<h5>'+title+'</h5><p>'+desc+'</p>' +
+            '</div></li>');
           dayNo++;
         }
       });
-      var feats = ids.map(function(id){ var m=STATE_META[id]||[id,""]; return '<li><b>'+m[0]+'</b> · '+m[1]+'</li>'; }).join("");
-      // 住宿板块
+
+      var placesHtml = ids.map(function(id){
+        var m = STATE_META[id]||[id,""];
+        var xs = xianPicks[id] ? Object.keys(xianPicks[id]) : [];
+        return '<article class="pd2-place">' +
+          '<div class="pd2-place-img"><img src="./assets/img/'+(HERO_OF[id]||"destination-hero.jpg")+'" alt="'+m[0]+'" loading="lazy"></div>' +
+          '<div class="pd2-place-body"><b>'+m[0]+'</b><span>'+m[1]+'</span>' +
+          (xs.length ? '<em>重点：'+xs.join(" · ")+'</em>' : '') + '</div></article>';
+      }).join("");
+
       var stayHtml = '<li>全程住 <b>'+stay+'</b>，一地一处，随住随停；房型与朝向按你的人数与偏好预留。</li>' +
         '<li>每州固定一处居所，不换房、不挪行李；管家提前完成清扫与生活物资配齐。</li>';
-      // 体验板块
+
       var expDesc = {
-        "温泉":"：跟本地管家去真正的温泉池，不是景点，是本地人泡汤的地方。",
-        "赶街":"：跟管家赶本地乡街，看当季物产，吃路边摊，买新鲜菌子和野菜。",
-        "灶间":"：跟本地阿姨学做一道云南家常菜，从择菜到端上桌。",
-        "家宴":"：去本地人家做客，吃一顿真正的家常饭，不是饭店是家。",
-        "茶事":"：去茶山走一走，看古树、喝头道茶，跟茶农聊一年的茶事。",
-        "识菌":"：雨季跟本地向导进山识菌，哪些能吃哪些不能，回来端上桌。",
-        "观鸟":"：跟着观鸟向导走清晨的林子，认识本地花草和鸟。",
-        "山径":"：选一段平缓的山间步道慢慢走，不赶时间，走到哪算哪。",
-        "听雨":"：找个能听见雨的茶室坐一下午，泡一壶本地茶。"
+        "温泉":"跟本地管家去真正的温泉池，不是景点，是本地人泡汤的地方。",
+        "赶街":"跟管家赶本地乡街，看当季物产，吃路边摊，买新鲜菌子和野菜。",
+        "灶间":"跟本地阿姨学做一道云南家常菜，从择菜到端上桌。",
+        "家宴":"去本地人家做客，吃一顿真正的家常饭，不是饭店是家。",
+        "茶事":"去茶山走一走，看古树、喝头道茶，跟茶农聊一年的茶事。",
+        "识菌":"雨季跟本地向导进山识菌，哪些能吃哪些不能，回来端上桌。",
+        "观鸟":"跟着观鸟向导走清晨的林子，认识本地花草和鸟。",
+        "山径":"选一段平缓的山间步道慢慢走，不赶时间，走到哪算哪。",
+        "听雨":"找个能听见雨的茶室坐一下午，泡一壶本地茶。"
       };
       var expHtml = expList.length
-        ? expList.map(function(e){ return '<li><b>'+e+'</b>'+ (expDesc[e] || '：慢慢体验当地日常。') +'</li>'; }).join("")
-        : '<li>不特别安排体验项目，日子由你自己过；管家随时能接，不打扰。</li>';
-      // 服务板块
+        ? expList.map(function(e){ return '<li class="pd2-exp"><b>'+e+'</b><span>'+(expDesc[e] || '慢慢体验当地日常。')+'</span></li>'; }).join("")
+        : '<li class="pd2-exp"><b>不特别安排</b><span>日子由你自己过；管家随时能接，不打扰。</span></li>';
+
       var svcRows = {
         "健康监测":"每日血压/血氧记录并同步家属；本地就医绿色通道对接。",
         "护理护工保姆":"按需安排住家护理/护工/保姆，服务清单与频率写入合同。",
@@ -196,45 +232,88 @@
         "起居管家":"一名在地起居管家，日常 2 小时到场、应急 24 小时电话在线。"
       };
       var svcHtml = svcList.length
-        ? svcList.map(function(s){ return '<li><b>'+s+'</b> —— '+svcRows[s]+'</li>'; }).join("")
-        : '<li>基础起居管家与就医陪诊已含；增值项未选则不额外收费。</li>';
+        ? svcList.map(function(s){ return '<li><span class="pd2-tick">✓</span><div><b>'+s+'</b><span>'+svcRows[s]+'</span></div></li>'; }).join("")
+        : '<li><span class="pd2-tick">✓</span><div><b>基础起居管家与就医陪诊</b><span>已含；增值项未选则不额外收费。</span></div></li>';
+
       resultBox.classList.add("is-show");
       resultBox.innerHTML =
-        '<div class="plan-doc">' +
-          '<div class="plan-hero"><span class="plan-badge">1V1 旅居定制 · 方案草稿</span>' +
-          '<h3>'+ids.length+' 地州 · '+total+' 天旅居方案</h3>' +
-          '<p class="plan-price">价格 · 私人定制（签约前出具书面报价）</p></div>' +
-          '<div class="plan-meta">' +
-            '<div class="pm"><span>出游人数</span><b>'+pax+'</b></div>' +
-            '<div class="pm"><span>每州停留</span><b>'+per+' 天</b></div>' +
-            '<div class="pm"><span>出发日期</span><b>'+(start||"待定")+'</b></div>' +
-            '<div class="pm"><span>结束日期</span><b>'+addDays(start,total-1)+'</b></div>' +
+        '<div class="plan-doc pd2">' +
+          '<div class="pd2-cover" style="background-image:url('+cover+')">' +
+            '<div class="pd2-veil"></div>' +
+            '<span class="pd2-badge">1V1 旅居定制 · 方案草稿</span>' +
+            '<div class="pd2-cover-main">' +
+              '<p class="pd2-for">为 <b>'+(owner || "您")+'</b> 定制</p>' +
+              '<h3>'+ids.length+' 地州 · '+total+' 天旅居方案</h3>' +
+              '<p class="pd2-sub">价格 · 私人定制（签约前出具书面报价）</p>' +
+            '</div>' +
+            '<div class="pd2-meta">' +
+              '<div class="pm"><span>出游人数</span><b>'+pax+'</b></div>' +
+              '<div class="pm"><span>每州停留</span><b>'+per+' 天</b></div>' +
+              '<div class="pm"><span>出发日期</span><b>'+(start||"待定")+'</b></div>' +
+              '<div class="pm"><span>结束日期</span><b>'+addDays(start,total-1)+'</b></div>' +
+            '</div>' +
           '</div>' +
-          '<div class="plan-section"><h4>线路特色</h4><ul class="plan-feats">'+feats+'</ul></div>' +
-          '<div class="plan-section"><h4>住宿安排</h4><ul class="plan-fees">'+stayHtml+'</ul></div>' +
-          '<div class="plan-section"><h4>每日行程（示意）</h4><ol class="plan-days">'+daysHtml.join("")+'</ol>' +
-          '<p class="plan-note">以上为节奏示意（'+rhythm+'），具体每天安排由管家按季节、天气与你的体力逐日敲定。</p></div>' +
-          '<div class="plan-section"><h4>体验安排</h4><ul class="plan-fees">'+expHtml+'</ul></div>' +
-          '<div class="plan-section"><h4>在地服务</h4><ul class="plan-fees">'+svcHtml+'</ul></div>' +
-          '<div class="plan-section"><h4>费用包含</h4><ul class="plan-fees">' +
-            '<li>所列住宿、每日一件生活主题、起居管家服务、板块内短程转场接驳；</li>' +
-            '<li>已勾选的体验项目与增值服务（健康监测/护理/车辆/助眠包等）；</li>' +
-            '<li>旅游意外险（含医疗）及本地就医对接；总价含所列税费。</li>' +
-          '</ul></div>' +
-          '<div class="plan-section"><h4>费用不含</h4><ul class="plan-fees">' +
-            '<li>往返大交通（机票/火车）不安排、不含；</li>' +
-            '<li>个人消费、自由日餐饮与自选升级项目；</li>' +
-            '<li>未在方案中勾选的增值服务。</li>' +
-          '</ul></div>' +
-          '<div class="plan-section"><h4>免责条款</h4><ul class="plan-fees">' +
-            '<li>本页为按你勾选生成的示意草稿，非最终合同；具体以签约前出具的书面报价与合同为准；</li>' +
-            '<li>每日行程为节奏示意，管家按季节、天气与体力调整；</li>' +
-            '<li>服务频率与交付标准以合同逐项约定、可勾选可验收。</li>' +
-          '</ul></div>' +
-          '<div class="plan-cta"><button type="button" class="btn btn--earthen" id="plan-send">一键推给云暖总管</button>' +
-          '<a class="btn btn--ink" href="tel:13208888618">直接拨打电话</a></div>' +
+
+          '<section class="pd2-sec">' +
+            '<div class="pd2-sec-head"><h4>线路特色</h4><span class="pd2-sec-sub">'+rhythm+' · 一地一处，不挪行李</span></div>' +
+            '<div class="pd2-places">'+placesHtml+'</div>' +
+          '</section>' +
+
+          '<section class="pd2-sec">' +
+            '<div class="pd2-sec-head"><h4>每日行程（示意）</h4><span class="pd2-sec-sub">共 '+total+' 天</span></div>' +
+            '<ol class="pd2-days">'+daysHtml.join("")+'</ol>' +
+            '<p class="plan-note">以上为节奏示意（'+rhythm+'），具体每天安排由管家按季节、天气与你的体力逐日敲定。</p>' +
+          '</section>' +
+
+          '<section class="pd2-sec pd2-split">' +
+            '<div class="pd2-half"><h4>住宿安排</h4><ul class="plan-fees">'+stayHtml+'</ul></div>' +
+            '<div class="pd2-half pd2-half-img"><img src="./assets/img/'+(HERO_OF[ids[0]]||"destination-hero.jpg")+'" alt="居所" loading="lazy"><span>一地一处，住成日子</span></div>' +
+          '</section>' +
+
+          '<section class="pd2-sec">' +
+            '<div class="pd2-sec-head"><h4>体验安排</h4><span class="pd2-sec-sub">跟着本地人过</span></div>' +
+            '<ul class="pd2-exps">'+expHtml+'</ul>' +
+          '</section>' +
+
+          '<section class="pd2-sec">' +
+            '<div class="pd2-sec-head"><h4>在地服务</h4></div>' +
+            '<ul class="pd2-svcs">'+svcHtml+'</ul>' +
+          '</section>' +
+
+          '<section class="pd2-sec pd2-fees2">' +
+            '<div class="pd2-fee-col"><h5>费用包含</h5><ul class="plan-fees">' +
+              '<li>所列住宿、每日一件生活主题、起居管家服务、板块内短程转场接驳；</li>' +
+              '<li>已勾选的体验项目与增值服务（健康监测/护理/车辆/助眠包等）；</li>' +
+              '<li>旅游意外险（含医疗）及本地就医对接；总价含所列税费。</li>' +
+            '</ul></div>' +
+            '<div class="pd2-fee-col pd2-fee-excl"><h5>费用不含</h5><ul class="plan-fees">' +
+              '<li>往返大交通（机票/火车）不安排、不含；</li>' +
+              '<li>个人消费、自由日餐饮与自选升级项目；</li>' +
+              '<li>未在方案中勾选的增值服务。</li>' +
+            '</ul></div>' +
+          '</section>' +
+
+          '<section class="pd2-sec pd2-disclaim">' +
+            '<h5>说明与免责</h5>' +
+            '<ul class="plan-fees">' +
+              '<li>本页为按你勾选生成的示意草稿，非最终合同；具体以签约前出具的书面报价与合同为准；</li>' +
+              '<li>每日行程为节奏示意，管家按季节、天气与体力调整；</li>' +
+              '<li>服务频率与交付标准以合同逐项约定、可勾选可验收。</li>' +
+            '</ul></section>' +
+
+          '<div class="pd2-cta">' +
+            '<div class="pd2-sign">' +
+              '<p class="pd2-sign-main">本方案由 <b>云暖 · 旅居</b> 编制</p>' +
+              '<p class="pd2-sign-sub">'+(owner ? owner+' 专属' : "为您专属")+' · 出具日期 '+tStr+' · 顾问热线 132 0888 8618</p>' +
+            '</div>' +
+            '<div class="pd2-actions">' +
+              '<button type="button" class="btn btn--earthen" id="plan-send">一键推给云暖总管</button>' +
+              '<a class="btn btn--ink" href="tel:13208888618">直接拨打电话</a>' +
+            '</div>' +
+          '</div>' +
           '<p class="plan-send-hint" id="plan-send-hint">点一下即可把方案连同称呼、联系方式直接推给云暖总管，无需再到联系页重复填写。</p>' +
         '</div>';
+
       // 一键推给云暖总管：带上方案摘要 + 清单里已填好的称呼/联系方式，直推飞书
       var planBtn = document.getElementById("plan-send");
       if(planBtn){
@@ -254,23 +333,24 @@
           var need = ($("#il-need") || {}).value || "";
           var hint = $("#plan-send-hint");
           if(!name.trim() || !contact.trim()){
-            if(hint){ hint.textContent = "请先填好上面的「称呼」和「联系方式」，再一键推给云暖总管。"; hint.classList.add("is-warn"); }
-            (name.trim() ? $("#il-contact") : $("#il-name"))?.focus();
+            if(hint){ hint.textContent = "请先填好组合清单里的「称呼」和「联系方式」，再一键推给云暖总管。"; hint.classList.add("is-warn"); hint.classList.remove("is-ok"); }
+            var focusEl = name.trim() ? $("#il-contact") : $("#il-name");
+            if(focusEl && focusEl.focus) focusEl.focus();
             return;
           }
-          var btn = planBtn;
-          btn.disabled = true; btn.textContent = "发送中…";
+          planBtn.disabled = true; planBtn.textContent = "发送中…";
           var lines = ["称呼：" + name.trim(), "联系方式：" + contact.trim(), "定制方案：" + summary];
           if(kind) lines.push("意向住法：" + kind);
           if(need.trim()) lines.push("特殊需求：" + need.trim());
           lines.push("来源页面：" + location.href);
           sendFeishu("新留言（清单一键直推云暖总管）", lines).then(function(){
-            btn.textContent = "✓ 已推给云暖总管";
+            planBtn.textContent = "✓ 已推给云暖总管";
             if(hint){ hint.textContent = "已送达，云暖总管会在 10 分钟内联系您。也可直接拨打：王先生 132 0888 8618。"; hint.classList.remove("is-warn"); hint.classList.add("is-ok"); }
           });
         });
       }
     }
+
     pickTags.addEventListener("click", function(e){
       var btn = e.target.closest(".tag-btn"); if(!btn) return;
       var id = btn.getAttribute("data-id");
