@@ -1100,21 +1100,26 @@ body { background: #E8F0E0; }
    第一批交互修复：移动端可读性 + 表单就地报错
    ============================================================ */
 @media (max-width:760px){
-  /* hero 遮罩：原来往下越来越透，文字正好落在最淡的中下部，改成整屏压深 */
-  .hero-scrim{background:linear-gradient(180deg,rgba(20,40,30,.80) 0%,rgba(20,40,30,.70) 45%,rgba(20,40,30,.64) 100%) !important;}
-  /* 内容高于视口时不再裁掉按钮：高度随内容走 */
-  .hero{min-height:auto;align-items:flex-start;overflow:hidden;}
-  .hero-content{padding:4.4rem 1.15rem 2.4rem;}
-  .hero-title{font-size:clamp(1.86rem,8.4vw,2.5rem) !important;line-height:1.24;letter-spacing:.03em;text-shadow:0 2px 12px rgba(0,0,0,.4);}
-  .hero-sub{font-size:1.02rem;line-height:1.85;letter-spacing:.04em;color:#E9F1E1;text-shadow:0 1px 8px rgba(0,0,0,.3);}
+  /* 遮罩分层：顶部压标题、中段适度透出照片、底部压按钮，避免整屏发黑看不到云南 */
+  .hero-scrim{background:linear-gradient(180deg,rgba(16,34,24,.84) 0%,rgba(16,34,24,.64) 30%,rgba(16,34,24,.40) 52%,rgba(16,34,24,.52) 74%,rgba(16,34,24,.76) 100%) !important;}
+  /* 满屏但顶部对齐：内容紧凑时按钮首屏可见，图未加载用深绿兜底不白屏 */
+  .hero{min-height:100svh;align-items:flex-start;overflow:hidden;background:#22382b;}
+  .hero-media-wrap,.hero-media{background:#22382b;}
+  .hero-content{padding:5.4rem 1.15rem 2.6rem;}
+  .hero-kicker{margin-bottom:.9rem;font-size:.72rem;letter-spacing:.22em;}
+  .hero-title{font-size:clamp(1.72rem,8.2vw,2.15rem) !important;line-height:1.22;letter-spacing:.03em;margin-bottom:.9rem;text-shadow:0 2px 12px rgba(0,0,0,.45);}
+  .hero-sub{font-size:.98rem;line-height:1.72;letter-spacing:.03em;color:#EEF5E6;text-shadow:0 1px 8px rgba(0,0,0,.45);}
   .hero-title .hl{display:inline;}
   .hero-title .hl + .hl{display:block;}
   /* 旋转印章在手机上会压住正文，直接隐藏 */
   .hero-stamp{display:none !important;}
-  /* 透明描边按钮压在亮色照片上几乎看不见 → 加深色玻璃底 */
-  .hero-actions{width:100%;max-width:100%;gap:.65rem;margin-top:1.7rem;}
-  .hero-actions .btn{width:100%;justify-content:center;}
-  .hero-actions .btn--ghost{background:rgba(20,36,24,.58);border-color:rgba(245,250,242,.55);backdrop-filter:blur(6px);}
+  /* 按钮改 2 列网格：主 CTA 与电话整行，两个次级入口并排，省一整行高度 */
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.5rem;width:100%;max-width:100%;}
+  .hero-actions .btn{width:100%;justify-content:center;min-height:46px;padding:.62rem .7rem;font-size:.95rem;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.4);}
+  .hero-actions .btn--earthen,.hero-actions .btn--call{grid-column:1/-1;}
+  .hero-actions .btn--ghost{background:rgba(16,34,24,.70);border-color:rgba(245,250,242,.62);backdrop-filter:blur(6px);}
+  .hero-actions .btn--call{background:rgba(245,250,242,.94);color:var(--moss-deep);}
+  .hero-actions .btn--call svg{stroke:var(--moss-deep);}
 }
 /* 表单就地报错 */
 .composer-inputs input.is-error,.composer-inputs select.is-error{border-color:#B5462F;background:#FFF6F2;}
@@ -1123,3 +1128,7 @@ body { background: #E8F0E0; }
 /* 生成结果的"已生成"轻提示 */
 .pd2-note{margin:1.4rem 0 -.6rem;font-size:var(--fs-xs);letter-spacing:.08em;color:var(--moss-deep);background:var(--mist);
   border-left:3px solid var(--earthen);padding:.6rem .9rem;}
+
+/* 移动端图片加载占位：未完成时显示柔和底色，避免白屏/裂图；hero 用深绿 */
+img{background:#ECE7DB;}
+.hero-media img{background:#22382b;}

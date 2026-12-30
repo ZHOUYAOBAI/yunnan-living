@@ -208,7 +208,7 @@
           else if(k===0){ kind="转场日"; title="转场至"+m[0]; desc="上午动车，下午安顿；下一站管家已备好入住与生活地图，行李与就医档案随行交接。转场本身是景观路。"; }
           else { var t=LIFE_THEMES[ti%LIFE_THEMES.length]; ti++; kind=t[0]; title=m[0]+" · "+t[0]; desc=t[1]; }
           daysHtml.push('<li class="pd2-day">' +
-            '<div class="pd2-day-img"><img src="'+imgFor(id,k)+'" alt="'+m[0]+'" loading="lazy"></div>' +
+            '<div class="pd2-day-img"><img src="'+imgFor(id,k)+'" alt="'+m[0]+'" loading="lazy" decoding="async"></div>' +
             '<div class="pd2-day-body">' +
               '<div class="pd2-day-head"><span class="pd2-day-no">DAY '+dayNo+'</span><span class="pd2-day-kind">'+kind+'</span></div>' +
               '<h5>'+title+'</h5><p>'+desc+'</p>' +
@@ -221,7 +221,7 @@
         var m = STATE_META[id]||[id,""];
         var xs = xianPicks[id] ? Object.keys(xianPicks[id]) : [];
         return '<article class="pd2-place">' +
-          '<div class="pd2-place-img"><img src="./assets/img/'+(HERO_OF[id]||"destination-hero.jpg")+'" alt="'+m[0]+'" loading="lazy"></div>' +
+          '<div class="pd2-place-img"><img src="./assets/img/'+(HERO_OF[id]||"destination-hero.jpg")+'" alt="'+m[0]+'" loading="lazy" decoding="async"></div>' +
           '<div class="pd2-place-body"><b>'+m[0]+'</b><span>'+m[1]+'</span>' +
           (xs.length ? '<em>重点：'+xs.join(" · ")+'</em>' : '') + '</div></article>';
       }).join("");
@@ -288,7 +288,7 @@
 
           '<section class="pd2-sec pd2-split">' +
             '<div class="pd2-half"><h4>住宿安排</h4><ul class="plan-fees">'+stayHtml+'</ul></div>' +
-            '<div class="pd2-half pd2-half-img"><img src="./assets/img/'+(HERO_OF[ids[0]]||"destination-hero.jpg")+'" alt="居所" loading="lazy"><span>一地一处，住成日子</span></div>' +
+            '<div class="pd2-half pd2-half-img"><img src="./assets/img/'+(HERO_OF[ids[0]]||"destination-hero.jpg")+'" alt="居所" loading="lazy" decoding="async"><span>一地一处，住成日子</span></div>' +
           '</section>' +
 
           '<section class="pd2-sec">' +
