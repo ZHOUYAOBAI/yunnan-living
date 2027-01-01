@@ -11,7 +11,7 @@
 
 const SALT = 'yunnan-living-gate-v1';
 const PASS_HASH = '43df14ada40fae3a32043485e4bf69e3e1122394bf6562512f82a5a653dd87dc'; /* sha256(密码 + SALT) */
-const FALLBACK_SECRET = '768af5012b970d809ad27b0180a81abd2c82b71a1590a9235459b695c27b7f36';
+const FALLBACK_SECRET = 'e184f7b24fd05a18d6dea833789d595db03dbbf4b87b0e15d38c4ce866f6e217';  /* 2027-01-01 轮换：旧 cookie 全部失效，全员重新验证 */
 
 const COOKIE = 'yv_pass';
 const TTL = 30 * 24 * 3600 * 1000;        /* 30 天免登录 */
