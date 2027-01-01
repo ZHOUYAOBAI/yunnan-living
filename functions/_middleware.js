@@ -10,7 +10,7 @@
  */
 
 const SALT = 'yunnan-living-gate-v1';
-const PASS_HASH = 'e046e9fee0c5ff0f99494804d8f1a8bfa2685d94f4388fd8672a93d260ed2f7b';
+const PASS_HASH = '43df14ada40fae3a32043485e4bf69e3e1122394bf6562512f82a5a653dd87dc'; /* sha256(密码 + SALT) */
 const FALLBACK_SECRET = '768af5012b970d809ad27b0180a81abd2c82b71a1590a9235459b695c27b7f36';
 
 const COOKIE = 'yv_pass';
@@ -148,7 +148,7 @@ button:active{transform:translateY(0);}
   <div class="line"></div>
   <form method="post" action="/__gate">
     <label for="pw">请输入邀请密码</label>
-    <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="邀请密码" autofocus required>
+    <input id="pw" name="pw" type="password" inputmode="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="邀请密码" autofocus required>
     <input type="hidden" name="next" value="${next.replace(/"/g, '&quot;')}">
     ${errorBox}
     <button type="submit">进 入 云 暖</button>
